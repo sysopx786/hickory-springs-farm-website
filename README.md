@@ -2,6 +2,16 @@
 
 Static site for GitHub Pages. No build step needed to host; `build/` holds the generator if you want to change content.
 
+## Links
+| Project | Live page (share this) | Repo (edit here) |
+|---|---|---|
+| Website rebuild | https://sysopx786.github.io/hickory-springs-farm-website/ | https://github.com/sysopx786/hickory-springs-farm-website |
+| AI voice agent demo | https://sysopx786.github.io/ai-voice-inbound-bland-hickory-springs-demo/ | https://github.com/sysopx786/ai-voice-inbound-bland-hickory-springs-demo |
+
+- Both repos are **public**, so anyone with the repo link can read the code.
+- On a free GitHub plan, Pages only works for public repos. To make a repo private and keep the page live, upgrade to GitHub Pro or host on Cloudflare Pages / Netlify.
+- Voice agent demo status (Dec 2, 2026): page loads; Bland web widget not connected yet (needs the widget ID).
+
 ## Deploy (GitHub Pages)
 1. New repo (e.g. `hickory-springs-farm-website`), upload everything in this folder (keep `.nojekyll`).
 2. Settings → Pages → Deploy from branch → `main` / root.
@@ -42,7 +52,7 @@ Kept privately with the project notes, not in this public repo.
 |---|---|
 | Source code updated | Passed |
 | Build + automated checks (links, anchors, 1×H1, alt text, unique titles/descriptions, JSON-LD parses, no horizontal overflow at 1280 and 375 px, no JS errors) | Passed |
-| Live public website verified | Not verified (not deployed) |
+| Live public website verified | Partially — deployed to GitHub Pages; home page loads (Dec 2, 2026); other pages not checked live |
 | Desktop browser reviewed | Passed (headless Chromium screenshots) |
 | Mobile browser reviewed | Passed (375 px emulation, menu + dropdown tested) |
 | Physical Android device | Not tested |
