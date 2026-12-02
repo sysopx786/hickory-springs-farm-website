@@ -32,7 +32,7 @@ Edit `build/build.py` (every price, hour and fact lives in one place), then:
 | training.html | /phoenixville-dog-training/ (+ boarding-school, private-lessons subpages as #anchors) |
 | pricing.html | new — replaces the rate-letter PDF links |
 | reviews.html | new — Google 4.6★ / 137 reviews; Facebook 100% recommend / 41 (Dec 2, 2026) |
-| gallery.html | new — 18 Facebook photos |
+| gallery.html | new — 48 Facebook photos, grouped: farm, daycare, grooming, guests |
 | about.html | /about-us/, staff bios, employment (#staff, #careers) |
 | policies.html | /about-us/phoenixville-pet-care-policies/ |
 | faq.html | new (FAQPage schema) |

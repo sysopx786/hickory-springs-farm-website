@@ -65,7 +65,42 @@ FBP = [
  ("thanks","Staff member in camouflage holding a white fluffy dog, with the words Thank you veterans","Thank you, veterans"),
 ]
 IGREEL = "https://www.instagram.com/reel/Df4xByUzYhx/"
+FBP2 = [  # older posts from the farm's Facebook photo archive
+ ("springsign","Roadside sign reading Hickory Springs Farm Kennel, Boarding and Grooming, Day Care and Training, with a large tree behind","Our roadside sign","farm"),
+ ("kennelbldg","Main kennel barn with the office entrance and flower boxes","Main kennel barn","farm"),
+ ("barn","Kennel office entrance with barn-wood siding, the red Hickory Springs Farm Kennel sign and a flower planter","Office entrance","farm"),
+ ("office","Inside the kennel office: reception counter with a gated entry","Front desk","farm"),
+ ("grounds","Kennel barn, dome building and parking lot under a cloudy sky","The grounds","farm"),
+ ("dome","White dome building with red shutters on the kennel grounds","The dome building","farm"),
+ ("snowfarm","Kennel barn and dome building with bare winter trees","Winter on the farm","farm"),
+ ("snowbarn","Kennel barn covered in fresh snow","Snow day","farm"),
+ ("maple","Red maple and a big shade tree on the farm lawn in fall","Fall colors","farm"),
+ ("field","Handler walking two white dogs across the big lawn under tall trees","Walk on the lawn","farm"),
+ ("doodlewalk","Goldendoodle walking through the indoor play area past climbing equipment","Indoor play area","daycare"),
+ ("slide","Puppy standing at the top of a play-structure slide","Daycare play structure","daycare"),
+ ("playhouse","Dog peeking out of a playhouse door","Playhouse peek","daycare"),
+ ("cavapoo","Fluffy cavapoo sitting on a play structure","Daycare climber","daycare"),
+ ("toys","Senior dachshund surrounded by plush toys","Toy time","daycare"),
+ ("blacklab","Black Labrador standing in a splash pool with a golden retriever lying in the water behind","Pool party","daycare"),
+ ("tub","Golden retriever standing in a stainless steel grooming tub","Bath time","grooming"),
+ ("groomtable","Doodle on the grooming table, waiting for a trim","Grooming room","grooming"),
+ ("playhouse2","Large dark dog lying inside a blue-roofed playhouse on the lawn","Outdoor playhouse","guests"),
+ ("hotdog","Dachshund in a hot dog costume","Costume day","guests"),
+ ("golden2","Golden retriever looking up at the sky","Sky gazer","guests"),
+ ("ball","Boxer lying on the grass with a red ball","Ball break","guests"),
+ ("collie","Rough collie lying on the grass with an orange ball","Lawn lounging","guests"),
+ ("goldens","Two golden retrievers sitting side by side","Golden pair","guests"),
+ ("puppy","Senior golden retriever smiling up at the camera","Happy senior","guests"),
+ ("husky2","Blue-eyed husky sitting on a mat","Blue eyes","guests"),
+ ("goldengrass","Golden retriever grinning on the grass","All smiles","guests"),
+ ("snowgolden","Golden retriever smiling in the snow","First snow","guests"),
+ ("snowdog2","Gray-muzzled black dog standing in the snow","Snow walk","guests"),
+]
 for k,alt,lab in FBP: IMG[k]=(FB+k+".jpg",alt,lab)
+for k,alt,lab,_ in FBP2: IMG[k]=(FB+k+".jpg",alt,lab)
+GROUP = {k:"guests" for k,_,_ in FBP}
+GROUP.update({"sign":"farm","rainbow":"farm","sunrise":"farm","sunset":"farm","lawn":"farm","mums":"farm","pack1":"daycare","pack2":"daycare","husky":"daycare","pool":"daycare","playroom":"daycare","doodle":"grooming"})
+GROUP.update({k:g for k,_,_,g in FBP2})
 
 def fig(key, cls="", cap=False, eager=False):
     src, alt, label = IMG[key]
@@ -137,7 +172,7 @@ def footer():
 <div><h2>Hickory Springs Farm Kennel</h2><p>Family-owned since 1962 on 16 acres in northern Chester County.</p>
 <p>{B["street"]}<br>{B["city"]}, {B["region"]} {B["zip"]}<br><a href="{B["gdir"]}">Get directions</a></p></div>
 <div><h2>Contact</h2><ul><li>Phone: <a href="tel:{B["tel"]}">{B["phone"]}</a></li><li>Fax: {B["fax"]}</li><li>Email: <a href="mailto:{B["email"]}">{B["email"]}</a></li><li><a href="contact.html#tour">Schedule a tour</a></li></ul></div>
-<div><h2>Kennel hours</h2><ul><li>Mon–Sat: 8 a.m. – 5 p.m.</li><li>Sun: 8 a.m. – 2 p.m.</li><li>Daycare: Mon–Fri 7:30 a.m. – 5:30 p.m.</li><li>Closed major holidays</li></ul></div>
+<div><h2>Kennel hours</h2><ul><li>Mon–Sat: 8 a.m. – 5 p.m.</li><li>Sun: boarding pick-up and drop-off only</li><li>Daycare: Mon–Fri 7:30 a.m. – 5:30 p.m.</li><li>Closed major holidays</li></ul></div>
 <div><h2>More</h2><ul><li><a href="pricing.html">Pricing</a></li><li><a href="policies.html#forms">Enrollment forms</a></li><li><a href="faq.html">FAQs</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="{B["fb"]}">Facebook</a> · <a href="{B["ig"]}">Instagram</a></li></ul></div>
 </div><p class="legal">© 2026 Hickory Springs Farm Kennel. All rights reserved. · <a href="privacy.html">Privacy</a> · <a href="sitemap.html">Site map</a></p></div></footer>
 <div class="callbar"><a class="btn gold" href="tel:{B["tel"]}">Call now</a><a class="btn ghost" href="contact.html#tour">Book a tour</a></div>
@@ -152,7 +187,7 @@ ORG = {
  "address":{"@type":"PostalAddress","streetAddress":B["street"],"addressLocality":B["city"],"addressRegion":B["region"],"postalCode":B["zip"],"addressCountry":"US"},
  "geo":{"@type":"GeoCoordinates","latitude":B["lat"],"longitude":B["lng"]},
  "hasMap":B["gmaps"],"sameAs":[B["fb"],B["ig"]],
- "areaServed":["Phoenixville","Chester Springs","Kimberton","Spring City","Royersford","Collegeville","Malvern","Paoli","Chester County, PA"],
+ "areaServed":["Phoenixville","Chester Springs","Kimberton","Exton","Malvern","Frazer","West Chester","Spring City","Royersford","Collegeville","Paoli","Main Line","Chester County, PA"],
  "openingHoursSpecification":[
    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"17:00"},
    {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"08:00","closes":"14:00"}],
@@ -229,7 +264,7 @@ def build():
 <li><b>Room for special needs.</b> An indoor-only section for puppies, senior dogs and dogs with special needs.</li></ul>
 <p><a href="about.html">Meet the family and staff →</a></p></div>{fig("sunrise","",True)}</div></section>
 <section class="band"><div class="wrap"><div class="split" style="align-items:end"><div><h2>Life on the farm</h2><p class="lead">Recent photos from our Facebook page.</p></div><p style="text-align:right"><a href="gallery.html">See all photos →</a></p></div>
-<div class="grid g4">{fig("golden","sq")}{fig("husky","sq")}{fig("rainbow","sq")}{fig("cuddle","sq")}</div></div></section>
+<div class="grid g4">{fig("kennelbldg","sq")}{fig("doodlewalk","sq")}{fig("tub","sq")}{fig("field","sq")}</div></div></section>
 <section class="band paper"><div class="wrap"><div class="split" style="align-items:end"><div><h2>What pet owners say</h2><p class="lead">{B["rating"]} stars from {B["reviews"]} Google reviews.</p></div><p style="text-align:right"><a href="reviews.html">Read more reviews →</a></p></div>
 <div class="grid g3">{rev("moleski")}{rev("cary")}{rev("purdy")}</div></div></section>
 <section class="band"><div class="wrap"><h2>New here? Four steps to your first stay</h2>
@@ -261,7 +296,7 @@ def build():
 <p><b>Treats:</b> frozen peanut-butter Kongs, Biscuits 'n Gravy, frozen ice-cream cups, and catnip or Churu for cats.</p></div>
 <div><h2>Activities</h2><p>Add any of these à la carte at $12 per session, every day, every other day, or twice a day:</p>
 <ul class="ticks">{"".join(f"<li><b>{a}</b> — {d}</li>" for a,d in ACT)}</ul>
-<div class="grid g2" style="gap:12px;margin-bottom:14px">{fig("walk","sq",True)}{fig("cuddle","sq",True)}</div><p>Add a bath, nail trim or full groom before pick-up: see <a href="grooming.html">grooming</a>. Stays of a week or more can include <a href="training.html#boarding-school">Boarding School</a> training.</p></div></div></section>
+<div class="grid g2" style="gap:12px;margin-bottom:14px">{fig("field","sq",True)}{fig("cuddle","sq",True)}</div><p>Add a bath, nail trim or full groom before pick-up: see <a href="grooming.html">grooming</a>. Stays of a week or more can include <a href="training.html#boarding-school">Boarding School</a> training.</p></div></div></section>
 <section class="band" id="yard-time"><div class="wrap split" style="align-items:center"><div><h2>Yard Time</h2>
 <p class="lead">Lucky Moose had the whole play yard to himself this fall.</p>
 <ul class="ticks"><li>Boarding guests only</li><li>Off-leash run and play in a secure play yard</li><li>Supervised by one handler</li><li>$12 per session, weather permitting</li></ul>
@@ -292,7 +327,7 @@ def build():
 <ul class="ticks"><li>4 months or older.</li><li>Spayed or neutered if over 6 months.</li><li>Current Rabies, DHLPP, Bordetella and Canine Influenza vaccines.</li>
 <li>Pass a temperament test: friendly with dogs and people. Testing runs Mon–Fri, 8 a.m. – 4 p.m.; an appointment is recommended.</li>
 <li>Reserve ahead for the first visit.</li></ul></div>
-<div><div class="grid g2" style="gap:12px">{fig("pack1","sq",True)}{fig("pool","sq",True)}</div><div style="margin-top:18px">{table("Daycare rates", ["Pass","Per day","Total","You save"], DAY)}</div>
+<div><div class="grid g2" style="gap:12px">{fig("doodlewalk","sq",True)}{fig("pack1","sq",True)}{fig("slide","sq",True)}{fig("blacklab","sq",True)}</div><div style="margin-top:18px">{table("Daycare rates", ["Pass","Per day","Total","You save"], DAY)}</div>
 <p class="note">Half day = 5 hours or less; full day = more than 5 hours. Passes expire 6 months after purchase and aren't refundable after expiration.</p></div></div></section>
 <section class="band paper"><div class="wrap"><h2>Grades K-9</h2><p>Daycare plus private lessons with our trainer: exercise, socialization and new skills in one program, like grade school for dogs. <a href="training.html#k9">See training programs</a>.</p>
 <div class="grid g2" style="margin-top:20px">{rev("kowzun")}{rev("toy")}</div></div></section>
@@ -310,10 +345,10 @@ def build():
 <h2>Cat grooming</h2><p>Shampoo and blow dry, brushing, nail trims, de-matting, and clips from a light trim to full styling. Call for pricing.</p>
 <h2>Shampoos</h2><p>All natural, tearless and therapeutic:</p><p><span class="tag">Flea &amp; tick</span><span class="tag">Hypoallergenic</span><span class="tag">Emu oil for dry skin</span><span class="tag">Whitening for white coats</span></p>
 <div class="callout"><p><b>Pampered Pet Program:</b> book within 6 weeks of your last appointment and get 10% off. Mention the program when you book.</p></div>
-</div><div class="grid" style="gap:16px">{fig("doodle","",True)}{fig("cat","",True)}</div></div></section>
+</div><div class="grid g2" style="gap:12px">{fig("tub","sq",True)}{fig("groomtable","sq",True)}{fig("doodle","sq",True)}{fig("cat","sq",True)}</div></div></section>
 <section class="band paper"><div class="wrap grid g2"><div>{table("Grooming prices",["Service","Price"],GROOM)}
 <p class="note">Also available, priced by the groomer: full brush-out, nail polish, de-shedding, de-matting, ear cleaning/plucking, teeth brushing, face and feet trim, sanitary cut.</p>
-<h3>Good to know</h3><ul class="ticks"><li>Current vaccination records required.</li><li>24 hours' notice to cancel.</li><li>Dogs on a leash; cats in a carrier.</li><li>Boarding guests can be groomed before going home.</li></ul></div>
+<h3>Good to know</h3><ul class="ticks"><li>Current vaccination records required.</li><li>24 hours' notice to cancel.</li><li>No grooming on Sundays.</li><li>Dogs on a leash; cats in a carrier.</li><li>Boarding guests can be groomed before going home.</li></ul></div>
 <div><h2>Your groomer</h2><p><b>Amy Guldin</b> has groomed dogs since graduating from the New York State School of Dog Grooming in 1990: trims, shaves, nail and ear care, and coloring. <a href="about.html#staff">Meet the staff</a>.</p>
 <div class="grid" style="gap:16px">{rev("jasonb")}{rev("zern")}</div></div></div></section>
 {cta_band("Book a grooming appointment","Call the office to book. Mention the Pampered Pet Program if your last visit was within 6 weeks.")}'''
@@ -391,7 +426,7 @@ def build():
 <p>Hickory Springs Farm has been family-owned and operated since 1962, on 16 acres in the rolling hills of northern Chester County, just outside Phoenixville. The Connett family runs the kennel, which has grown from boarding into full pet care: boarding, daycare, grooming and training.</p>
 <p>The family lives on the property. An owner or kennel manager is here around the clock, and every night between 8 and 10 p.m. staff tour the kennel to check that all dogs and cats are safe.</p>
 <p>Staff can prepare home-cooked meals and give walks, cuddles, grooming and playtime. Dog runs open to the outdoors so dogs get fresh air whenever they want. Many clients come to us on their veterinarian's recommendation, and some families have boarded with us for decades.</p>
-</div><div class="grid" style="gap:12px">{fig("sign","",True)}{fig("rainbow","",True)}</div></div></section>
+</div><div class="grid g2" style="gap:12px">{fig("springsign","sq",True)}{fig("kennelbldg","sq",True)}{fig("office","sq",True)}{fig("snowbarn","sq",True)}</div></div></section>
 <section class="band paper" id="staff"><div class="wrap"><h2>Meet the staff</h2><div class="grid g3">{sc}</div></div></section>
 <section class="band" id="careers"><div class="wrap split"><div><h2>Careers: Kennel Handler</h2>
 <p>We're looking for full-time (5 days, 40 hours) and part-time (2–3 days, about 20–30 hours) kennel handlers. Hours of operation are 7:45 a.m. – 5:00 p.m.; holiday and weekend work is required.</p>
@@ -406,8 +441,8 @@ def build():
     # ---------------- POLICIES ----------------
     body = f'''<section class="band"><div class="wrap split"><div>
 <h2>Check-in and check-out</h2>
-<table class="hours"><tbody><tr><td>Drop-off</td><td>10:00 a.m. – 2:00 p.m.</td></tr><tr><td>Pick-up</td><td>8:00 a.m. – 12:00 p.m.</td></tr><tr><td>Late pick-up</td><td>Until 4:45 p.m. Mon–Sat, 1:45 p.m. Sun</td></tr></tbody></table>
-<p>Pets picked up after 12:00 p.m. are charged an extra night. Closed all major holidays. No refunds for early departure: a shortened reservation pays for the full stay. Anyone else picking up must be named at drop-off and show photo ID.</p>
+<table class="hours"><tbody><tr><td>Drop-off</td><td>10:00 a.m. – 2:00 p.m.</td></tr><tr><td>Pick-up</td><td>8:00 a.m. – 12:00 p.m.</td></tr><tr><td>Late pick-up</td><td>Until 4:45 p.m. Mon–Sat; none on Sundays</td></tr></tbody></table>
+<p>Pets picked up after 12:00 p.m. are charged an extra night. <b>Sundays:</b> boarding pick-up 8 a.m. – 12 p.m. and drop-off 10 a.m. – 2 p.m. only, with no exceptions or extensions; no grooming or daycare. Closed all major holidays. No refunds for early departure: a shortened reservation pays for the full stay. Anyone else picking up must be named at drop-off and show photo ID.</p>
 <h2 id="deposit">Deposits and cancellations</h2>
 <ul class="ticks"><li>Deposit: half of the boarding total, due when you book.</li><li>Cancel at least 72 hours ahead for non-peak stays, or 14 days ahead for peak stays. Later cancellations forfeit the deposit.</li><li>Grooming: 24 hours' notice to cancel.</li></ul>
 <h2>Payment</h2><p>Credit card, check or cash, paid in full at check-out.</p>
@@ -434,7 +469,8 @@ def build():
     # ---------------- FAQ ----------------
     FAQ = [
      ("Booking & stays",[
-      ("What are your check-in and check-out times?","Drop-off is 10 a.m. – 2 p.m. and pick-up is 8 a.m. – 12 p.m. Late pick-up runs until 4:45 p.m. Monday–Saturday and 1:45 p.m. Sunday, but pick-up after noon is charged an extra night."),
+      ("What are your check-in and check-out times?","Drop-off is 10 a.m. – 2 p.m. and pick-up is 8 a.m. – 12 p.m., seven days a week. Late pick-up runs until 4:45 p.m. Monday–Saturday (none on Sundays), and pick-up after noon is charged an extra night."),
+      ("Are you open on Sundays?","For boarding pick-up (8 a.m. – 12 p.m.) and drop-off (10 a.m. – 2 p.m.) only, with no exceptions or extensions. There is no grooming or daycare on Sundays."),
       ("Do I need a deposit?","Yes. Half of the boarding total is due when you book. Cancel at least 72 hours ahead for non-peak stays or 14 days ahead for peak stays to keep your deposit."),
       ("When is peak season?",f"{PEAK}. Peak nights cost a little more and book up early."),
       ("Can I tour the kennel first?","Yes, and we recommend it for first-time clients. Tours run Monday–Saturday, 11:30 a.m. – 2:30 p.m. Please leave your pet at home, since visiting pets upset the boarding residents."),
@@ -463,7 +499,7 @@ def build():
 <p><b>Phone:</b> <a href="tel:{B["tel"]}">{B["phone"]}</a><br><b>Email:</b> <a href="mailto:{B["email"]}">{B["email"]}</a><br><b>Fax:</b> {B["fax"]}</p>
 <p><b>Address:</b> {B["street"]}, {B["city"]}, {B["region"]} {B["zip"]}<br><a href="{B["gdir"]}">Get directions in Google Maps</a></p>
 <h2>Hours</h2>
-<table class="hours"><caption>Kennel office</caption><tbody><tr><td>Monday – Saturday</td><td>8:00 a.m. – 5:00 p.m.</td></tr><tr><td>Sunday</td><td>8:00 a.m. – 2:00 p.m.</td></tr></tbody></table>
+<table class="hours"><caption>Kennel office</caption><tbody><tr><td>Monday – Saturday</td><td>8:00 a.m. – 5:00 p.m.</td></tr><tr><td>Sunday</td><td>8:00 a.m. – 2:00 p.m., boarding pick-up and drop-off only</td></tr></tbody></table>
 <table class="hours"><caption>Boarding</caption><tbody><tr><td>Drop-off</td><td>10:00 a.m. – 2:00 p.m.</td></tr><tr><td>Pick-up</td><td>8:00 a.m. – 12:00 p.m.</td></tr></tbody></table>
 <table class="hours"><caption>Daycare</caption><tbody><tr><td>Monday – Friday</td><td>7:30 a.m. – 5:30 p.m.</td></tr><tr><td>Saturday – Sunday</td><td>Closed</td></tr></tbody></table>
 <p class="note">Closed all major holidays.</p>
@@ -471,19 +507,22 @@ def build():
 <p>Tours run Monday–Saturday, 11:30 a.m. – 2:30 p.m. Call or email the office and we'll get back to you within 24–48 hours. Please leave your pet at home for the tour.</p>
 <div class="cta"><a class="btn gold" href="tel:{B["tel"]}">Call {B["phone"]}</a><a class="btn ghost" href="mailto:{B["email"]}?subject=Tour%20request">Email to book a tour</a></div>
 <p>Follow us: <a href="{B["fb"]}">Facebook</a> · <a href="{B["ig"]}">Instagram</a></p></div>
-<div><div class="map"><iframe title="Map to Hickory Springs Farm Kennel" src="{B["gembed"]}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<div><div class="grid g2" style="gap:12px;margin-bottom:16px">{fig("springsign","sq",True)}{fig("barn","sq",True)}</div><p class="note" style="margin-top:-6px">Look for the roadside sign on Pike Springs Rd, then park by the office.</p><div class="map"><iframe title="Map to Hickory Springs Farm Kennel" src="{B["gembed"]}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 <p class="note" style="margin-top:8px">Map not loading? <a href="{B["gmaps"]}">Open Hickory Springs Farm in Google Maps</a>.</p></div></div></section>'''
     page("contact.html","Contact & Directions | Hickory Springs Farm Kennel, Phoenixville PA",
          "Call 610-933-9584 or visit 1095 Pike Springs Rd, Phoenixville, PA 19460. Kennel hours, boarding drop-off and pick-up times, daycare hours and tour scheduling.",
          body, "Contact", "Contact &amp; directions", "1095 Pike Springs Rd, Phoenixville, PA 19460")
 
     # ---------------- GALLERY ----------------
-    g = "".join(f'<a class="gi" href="{FB}{k}.jpg">{fig(k,"sq",True)}</a>' for k,_,_ in FBP)
+    order = [k for k,_,_,_ in FBP2] + [k for k,_,_ in FBP]
+    secs = [("farm","The farm and buildings"),("daycare","Daycare and play"),("grooming","Grooming"),("guests","Our guests")]
+    nav = " · ".join(f'<a href="#{g}">{t}</a>' for g,t in secs)
+    g = f'<p class="scroll" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px">{nav}</p>' + "".join(f'<h2 id="{gid}" style="margin-top:28px">{t}</h2><div class="grid g3 gallery">' + "".join(f'<a class="gi" href="{FB}{k}.jpg">{fig(k,"sq",True)}</a>' for k in order if GROUP[k]==gid) + '</div>' for gid,t in secs)
     page("gallery.html","Photos | Hickory Springs Farm Kennel, Phoenixville PA",
          "Photos of dogs at boarding, daycare and grooming, and the 16-acre farm grounds at Hickory Springs Farm Kennel near Phoenixville, PA.",
-         f'''<section class="band"><div class="wrap"><div class="grid g3 gallery">{g}</div>
+         f'''<section class="band"><div class="wrap">{g}
 <p style="margin-top:20px"><b>Video:</b> <a href="boarding.html#yard-time">watch Moose enjoy Yard Time</a>. More photos and daily updates on <a href="{B["fb"]}">Facebook</a> and <a href="{B["ig"]}">Instagram</a>.</p></div></section>{cta_band("Want to see it in person?")}''',
-         "Photos", "Photos from the farm", "Guests, playgroups and the grounds, from our Facebook page.", None, BASE+"img/fb/sign.jpg")
+         "Photos", "Photos from the farm", "The grounds, the buildings, playgroups and guests, from our Facebook page.", None, BASE+"img/fb/sign.jpg")
 
     # ---------------- PRIVACY / SITEMAP / 404 ----------------
     page("privacy.html","Privacy | Hickory Springs Farm Kennel","How the Hickory Springs Farm Kennel website handles information.",
