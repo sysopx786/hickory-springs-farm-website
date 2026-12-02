@@ -42,11 +42,35 @@ IMG = dict(
     gordon=(WP+"2021/05/Gordon-Headshot-300x225.jpg", "Gordon Yeo, Certified Professional Dog Trainer", "Gordon Yeo"),
     amy=(WP+"2021/05/Amy-Guldin-Certified-Professional-Groomer-300x225.jpg", "Amy Guldin, Certified Groomer", "Amy Guldin"),
 )
+FB = "img/fb/"   # photos from the farm's Facebook page (posted Sep-Dec 2026), resized to 1600px + 800px
+FBP = [
+ ("sign","The Hickory Springs Kennel sign decorated with fall mums, pumpkins and corn stalks","Welcome to the farm"),
+ ("golden","Smiling golden retriever, close up","Happy guest"),
+ ("pack1","Group of dogs playing together in the indoor daycare area","Daycare playgroup"),
+ ("rainbow","Rainbow over the kennel buildings and fall trees","Rainbow over the kennel"),
+ ("cuddle","Dog rolling over for a belly rub","Cuddle time"),
+ ("doodle","Doodle with its tongue out, close up","Fresh and fluffy"),
+ ("walk","Shepherd mix on a leash walk across the farm lawn","Farm walk"),
+ ("labs","Chocolate and black Labradors looking up at the camera","Boarding buddies"),
+ ("sunrise","Sunrise through fog over the kennel grounds and flagpole","Morning on the farm"),
+ ("husky","Husky and golden retriever side by side at daycare","Daycare friends"),
+ ("pool","Doodles playing in a splash pool at daycare","Splash pool"),
+ ("lawn","White dog on the lawn under a blue sky with fall trees","Lawn time"),
+ ("pack2","Daycare dogs gathered around the camera indoors","Daycare crew"),
+ ("senior","Gray-muzzled senior dog licking its nose","Senior guest"),
+ ("shepherd","German shepherd relaxing indoors","Relaxing indoors"),
+ ("playroom","Two dogs resting in the indoor play area","Play area"),
+ ("sunset","Orange sunset over the farm fields and tree line","Sunset over the fields"),
+ ("mums","Fall welcome display with a paw-print sign, mums and a pumpkin","Fall at the front door"),
+]
+for k,alt,lab in FBP: IMG[k]=(FB+k+".jpg",alt,lab)
 
-def fig(key, cls="", cap=False):
+def fig(key, cls="", cap=False, eager=False):
     src, alt, label = IMG[key]
     c = f"<figcaption>{E(label)}</figcaption>" if cap else ""
-    return f'<figure class="ph {cls}" data-label="{E(label)}"><img src="{src}" alt="{E(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">{c}</figure>'
+    ss = f' srcset="{src[:-4]}-800.jpg 800w, {src} 1600w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw"' if src.startswith("img/") else ""
+    ld = "eager" if eager else "lazy"
+    return f'<figure class="ph {cls}" data-label="{E(label)}"><img src="{src}"{ss} alt="{E(alt)}" loading="{ld}" decoding="async" referrerpolicy="no-referrer">{c}</figure>'
 
 # ---------- Google reviews (copied from the Google Business Profile on 2026-12-02; excerpts marked …) ----------
 R = dict(
@@ -89,7 +113,7 @@ def table(cap, heads, rows, num_from=1, stack=False):
 LEAF = '''<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1d4a2c"/><path d="M20 31V12" stroke="#e3a62a" stroke-width="2.2" stroke-linecap="round"/><path d="M20 14c-6-1-9 3-9 7 5 1 8-2 9-7zm0 0c6-1 9 3 9 7-5 1-8-2-9-7zm0 7c-5-.5-7 3-7 6 4 .5 6.5-2 7-6zm0 0c5-.5 7 3 7 6-4 .5-6.5-2-7-6z" fill="#7fbf6a"/></svg>'''
 
 NAV = [("boarding.html","Boarding"),("daycare.html","Daycare"),("grooming.html","Grooming"),("training.html","Training"),("pricing.html","Pricing")]
-ABOUT = [("about.html","Our story & staff"),("reviews.html","Reviews"),("policies.html","Policies & requirements"),("faq.html","FAQs"),("about.html#careers","Careers")]
+ABOUT = [("about.html","Our story & staff"),("gallery.html","Photos"),("reviews.html","Reviews"),("policies.html","Policies & requirements"),("faq.html","FAQs"),("about.html#careers","Careers")]
 
 def header(cur):
     def a(h,t):
@@ -122,7 +146,7 @@ ORG = {
  "name":B["name"],"alternateName":["Hickory Springs Farm","Hickory Springs Farm Boarding Kennel"],
  "description":"Family-owned dog and cat kennel on 16 acres near Phoenixville, PA, offering boarding, doggy daycare, grooming and dog training since 1962.",
  "url":BASE,"telephone":"+1-610-933-9584","faxNumber":"+1-610-935-1098","email":B["email"],"foundingDate":"1962",
- "image":IMG["cot"][0],
+ "image":BASE+"img/fb/sign.jpg",
  "address":{"@type":"PostalAddress","streetAddress":B["street"],"addressLocality":B["city"],"addressRegion":B["region"],"postalCode":B["zip"],"addressCountry":"US"},
  "geo":{"@type":"GeoCoordinates","latitude":B["lat"],"longitude":B["lng"]},
  "hasMap":B["gmaps"],"sameAs":[B["fb"],B["ig"]],
@@ -145,7 +169,7 @@ def page(fn, title, desc, body, crumbs=None, h1=None, lead=None, schema=None, og
         cr = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> › <span aria-current="page">{E(crumbs)}</span></nav>' if crumbs else ""
         hero = f'<section class="page-hero"><div class="wrap">{cr}<h1>{h1}</h1>{f"<p class=lead>{lead}</p>" if lead else ""}</div></section>'
     canon = BASE + ("" if fn=="index.html" else fn)
-    og = ogimg or IMG["cot"][0]
+    og = ogimg or (BASE+"img/fb/sign.jpg")
     doc = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
@@ -176,10 +200,10 @@ def build():
 
     # ---------------- HOME ----------------
     svc = [
-     ("boarding.html","Boarding","runs","Indoor-outdoor runs for dogs, private feline runs for cats, and a home-style menu.","Dogs from $55/night · Cats from $32/night"),
-     ("daycare.html","Doggy daycare","pool","Supervised off-leash play in a heated, ventilated indoor play area, grouped by size and temperament.","From $20 half day · passes to $25/day"),
-     ("grooming.html","Grooming","groom","Full-service dog and cat grooming with a HydroSurge® massage bath.","Baths from $40 · nails $20"),
-     ("training.html","Training","cot","Boarding School and private lessons with a Certified Professional Dog Trainer.","Private lessons from $100"),
+     ("boarding.html","Boarding","labs","Indoor-outdoor runs for dogs, private feline runs for cats, and a home-style menu.","Dogs from $55/night · Cats from $32/night"),
+     ("daycare.html","Doggy daycare","pack1","Supervised off-leash play in a heated, ventilated indoor play area, grouped by size and temperament.","From $20 half day · passes to $25/day"),
+     ("grooming.html","Grooming","doodle","Full-service dog and cat grooming with a HydroSurge® massage bath.","Baths from $40 · nails $20"),
+     ("training.html","Training","walk","Boarding School and private lessons with a Certified Professional Dog Trainer.","Private lessons from $100"),
     ]
     cards = "".join(f'<article class="card svc">{fig(k)}<div class="body"><h3><a href="{h}">{t}</a></h3><p class="from">{fr}</p><p>{d}</p><a class="more" href="{h}">{t} details →</a></div></article>' for h,t,k,d,fr in svc)
     home = f'''<section class="hero"><div class="wrap">
@@ -201,10 +225,12 @@ def build():
 <li><b>Real food.</b> Annamaet all-natural kibble topped with chicken and rice and low-sodium broth, or your pet's own food from home.</li>
 <li><b>Vet-referred.</b> Many clients come on their veterinarian's recommendation. Any sign of discomfort is reported to your vet or an emergency clinic right away.</li>
 <li><b>Room for special needs.</b> An indoor-only section for puppies, senior dogs and dogs with special needs.</li></ul>
-<p><a href="about.html">Meet the family and staff →</a></p></div>{fig("farm","",True)}</div></section>
-<section class="band"><div class="wrap"><div class="split" style="align-items:end"><div><h2>What pet owners say</h2><p class="lead">{B["rating"]} stars from {B["reviews"]} Google reviews.</p></div><p style="text-align:right"><a href="reviews.html">Read more reviews →</a></p></div>
+<p><a href="about.html">Meet the family and staff →</a></p></div>{fig("sunrise","",True)}</div></section>
+<section class="band"><div class="wrap"><div class="split" style="align-items:end"><div><h2>Life on the farm</h2><p class="lead">Recent photos from our Facebook page.</p></div><p style="text-align:right"><a href="gallery.html">See all photos →</a></p></div>
+<div class="grid g4">{fig("golden","sq")}{fig("husky","sq")}{fig("rainbow","sq")}{fig("cuddle","sq")}</div></div></section>
+<section class="band paper"><div class="wrap"><div class="split" style="align-items:end"><div><h2>What pet owners say</h2><p class="lead">{B["rating"]} stars from {B["reviews"]} Google reviews.</p></div><p style="text-align:right"><a href="reviews.html">Read more reviews →</a></p></div>
 <div class="grid g3">{rev("moleski")}{rev("cary")}{rev("purdy")}</div></div></section>
-<section class="band paper"><div class="wrap"><h2>New here? Four steps to your first stay</h2>
+<section class="band"><div class="wrap"><h2>New here? Four steps to your first stay</h2>
 <ol class="steps"><li><h3>Tour the farm</h3><p>Mon–Sat, 11:30 a.m. – 2:30 p.m. Please leave your pet at home for the tour.</p></li>
 <li><h3>Fill out enrollment</h3><p>Download the <a href="{B["enroll_dog"]}">dog</a> or <a href="{B["enroll_cat"]}">cat</a> packet and send it with vaccine records 3 days before check-in.</p></li>
 <li><h3>Reserve with a deposit</h3><p>Half of the boarding total is due when you book. See <a href="policies.html#deposit">cancellation terms</a>.</p></li>
@@ -226,14 +252,14 @@ def build():
 <ul class="ticks"><li>Indoor-outdoor feline runs for bird-watching and sunbathing, plus cozy indoor spots.</li>
 <li>Cats can't see other cats from their runs, and each has a sheltered bed.</li>
 <li>Bring a familiar blanket, bed or toy. Cat-loving staff provide plenty of petting and play.</li></ul>
-</div><div>{fig("runs","",True)}<div class="callout" style="margin-top:18px"><p><b>Nightly rates:</b> dogs $55 off-peak / $60 peak; cats $32 off-peak / $35 peak. 10% off an additional pet sharing a run, and 10% off stays over 30 days. <a href="pricing.html#boarding">All boarding rates</a></p></div></div></div></section>
+</div><div>{fig("labs","",True)}<div class="callout" style="margin-top:18px"><p><b>Nightly rates:</b> dogs $55 off-peak / $60 peak; cats $32 off-peak / $35 peak. 10% off an additional pet sharing a run, and 10% off stays over 30 days. <a href="pricing.html#boarding">All boarding rates</a></p></div></div></div></section>
 <section class="band paper"><div class="wrap grid g2"><div><h2>The menu</h2>
 <p><b>House menu:</b> Annamaet all-natural, vitamin-fortified kibble topped with wet chicken and rice and low-sodium chicken broth. Included in the boarding rate.</p>
 <p><b>From home:</b> bring homemade meals or your pet's regular food. For dogs, meals from home are $2/day unless pre-bagged by meal; no charge for cats.</p>
 <p><b>Treats:</b> frozen peanut-butter Kongs, Biscuits 'n Gravy, frozen ice-cream cups, and catnip or Churu for cats.</p></div>
 <div><h2>Activities</h2><p>Add any of these à la carte at $12 per session, every day, every other day, or twice a day:</p>
 <ul class="ticks">{"".join(f"<li><b>{a}</b> — {d}</li>" for a,d in ACT)}</ul>
-<p>Add a bath, nail trim or full groom before pick-up: see <a href="grooming.html">grooming</a>. Stays of a week or more can include <a href="training.html#boarding-school">Boarding School</a> training.</p></div></div></section>
+<div class="grid g2" style="gap:12px;margin-bottom:14px">{fig("walk","sq",True)}{fig("cuddle","sq",True)}</div><p>Add a bath, nail trim or full groom before pick-up: see <a href="grooming.html">grooming</a>. Stays of a week or more can include <a href="training.html#boarding-school">Boarding School</a> training.</p></div></div></section>
 <section class="band"><div class="wrap split"><div><h2>Before you book</h2>
 <ul class="ticks"><li><b>Vaccines (dogs):</b> Rabies, DHLPP (distemper), Bordetella and Canine Influenza. The rabies certificate must be signed by your vet and show the vaccine lot number.</li>
 <li><b>Vaccines (cats):</b> Rabies and FVRCP.</li>
@@ -259,7 +285,7 @@ def build():
 <ul class="ticks"><li>4 months or older.</li><li>Spayed or neutered if over 6 months.</li><li>Current Rabies, DHLPP, Bordetella and Canine Influenza vaccines.</li>
 <li>Pass a temperament test: friendly with dogs and people. Testing runs Mon–Fri, 8 a.m. – 4 p.m.; an appointment is recommended.</li>
 <li>Reserve ahead for the first visit.</li></ul></div>
-<div>{fig("pool","",True)}<div style="margin-top:18px">{table("Daycare rates", ["Pass","Per day","Total","You save"], DAY)}</div>
+<div><div class="grid g2" style="gap:12px">{fig("pack1","sq",True)}{fig("pool","sq",True)}</div><div style="margin-top:18px">{table("Daycare rates", ["Pass","Per day","Total","You save"], DAY)}</div>
 <p class="note">Half day = 5 hours or less; full day = more than 5 hours. Passes expire 6 months after purchase and aren't refundable after expiration.</p></div></div></section>
 <section class="band paper"><div class="wrap"><h2>Grades K-9</h2><p>Daycare plus private lessons with our trainer: exercise, socialization and new skills in one program, like grade school for dogs. <a href="training.html#k9">See training programs</a>.</p>
 <div class="grid g2" style="margin-top:20px">{rev("kowzun")}{rev("toy")}</div></div></section>
@@ -277,7 +303,7 @@ def build():
 <h2>Cat grooming</h2><p>Shampoo and blow dry, brushing, nail trims, de-matting, and clips from a light trim to full styling. Call for pricing.</p>
 <h2>Shampoos</h2><p>All natural, tearless and therapeutic:</p><p><span class="tag">Flea &amp; tick</span><span class="tag">Hypoallergenic</span><span class="tag">Emu oil for dry skin</span><span class="tag">Whitening for white coats</span></p>
 <div class="callout"><p><b>Pampered Pet Program:</b> book within 6 weeks of your last appointment and get 10% off. Mention the program when you book.</p></div>
-</div><div class="grid" style="gap:16px">{fig("groom","",True)}{fig("cat","",True)}</div></div></section>
+</div><div class="grid" style="gap:16px">{fig("doodle","",True)}{fig("cat","",True)}</div></div></section>
 <section class="band paper"><div class="wrap grid g2"><div>{table("Grooming prices",["Service","Price"],GROOM)}
 <p class="note">Also available, priced by the groomer: full brush-out, nail polish, de-shedding, de-matting, ear cleaning/plucking, teeth brushing, face and feet trim, sanitary cut.</p>
 <h3>Good to know</h3><ul class="ticks"><li>Current vaccination records required.</li><li>24 hours' notice to cancel.</li><li>Dogs on a leash; cats in a carrier.</li><li>Boarding guests can be groomed before going home.</li></ul></div>
@@ -297,7 +323,7 @@ def build():
 <p>Training starts with you: learning to communicate with your dog through rewards, signals and body language. The goal is faster learning, low stress and high motivation, with methods tailored to each dog and owner.</p>
 <p><span class="tag">Puppy raising</span><span class="tag">Off-leash obedience</span><span class="tag">Behavior modification</span><span class="tag">Aggression cases</span><span class="tag">Scent detection</span></p>
 <h3>Your trainer</h3><p><b>Gordon Yeo</b>, Certified Professional Dog Trainer, has trained at Hickory Springs for ten years. He also helps rescue groups rehabilitate and rehome dogs, and many veterinarians and rescues refer clients to him.</p>
-</div><div>{fig("cot","",True)}<div class="callout" style="margin-top:18px"><p><b>Not sure where to start?</b> Book an evaluation: Mon–Thu, 9 a.m. – 3 p.m.; weekends by appointment.</p></div></div></div></section>
+</div><div>{fig("walk","",True)}<div class="callout" style="margin-top:18px"><p><b>Not sure where to start?</b> Book an evaluation: Mon–Thu, 9 a.m. – 3 p.m.; weekends by appointment.</p></div></div></div></section>
 <section class="band paper" id="boarding-school"><div class="wrap split"><div><h2>Boarding School (in-kennel training)</h2>
 <p>The fastest option for busy owners and serious behavior problems. Your dog boards with us and trains 3 to 6 times a day at a pace that keeps it motivated, learning all basic commands plus time for canine socialization. We recommend two weeks or more so your dog "owns" its new skills; one-week packages are available.</p>
 <p><b>Each week includes:</b> boarding, training, a kennel bath, a 45-minute go-home lesson with you at pick-up, and a 45-minute follow-up lesson within two weeks of pick-up.</p>
@@ -338,7 +364,7 @@ def build():
     allrev = "".join(rev(k) for k in ["moleski","kowzun","purdy","nkelly","toy","jasonb","cary","zern","gonzalez","lawson","sansone","gariti"])
     body = f'''<section class="band"><div class="wrap split" style="align-items:center"><div>
 <div class="big-rate">{B["rating"]} <span class="stars" style="color:var(--gold);font-size:34px" aria-hidden="true">{stars}</span></div>
-<p class="lead">{B["reviews"]} reviews on Google (as of December 2026).</p>
+<p class="lead">{B["reviews"]} reviews on Google, and 100% recommend from 41 Facebook reviews (as of December 2026).</p>
 <div class="cta"><a class="btn gold" href="{B["gmaps"]}">Read all reviews on Google</a><a class="btn ghost" href="{B["fbrev"]}">Facebook reviews</a></div></div>
 <div class="rbars" aria-label="Google star rating breakdown">{bars}</div></div></section>
 <section class="band paper"><div class="wrap"><h2>Selected Google reviews</h2><p class="note">Excerpts from public Google reviews; "…" marks shortened text; obvious typos corrected. Dates are approximate, as shown on Google.</p>
@@ -358,7 +384,7 @@ def build():
 <p>Hickory Springs Farm has been family-owned and operated since 1962, on 16 acres in the rolling hills of northern Chester County, just outside Phoenixville. The Connett family runs the kennel, which has grown from boarding into full pet care: boarding, daycare, grooming and training.</p>
 <p>The family lives on the property. An owner or kennel manager is here around the clock, and every night between 8 and 10 p.m. staff tour the kennel to check that all dogs and cats are safe.</p>
 <p>Staff can prepare home-cooked meals and give walks, cuddles, grooming and playtime. Dog runs open to the outdoors so dogs get fresh air whenever they want. Many clients come to us on their veterinarian's recommendation, and some families have boarded with us for decades.</p>
-</div>{fig("farm","",True)}</div></section>
+</div><div class="grid" style="gap:12px">{fig("sign","",True)}{fig("rainbow","",True)}</div></div></section>
 <section class="band paper" id="staff"><div class="wrap"><h2>Meet the staff</h2><div class="grid g3">{sc}</div></div></section>
 <section class="band" id="careers"><div class="wrap split"><div><h2>Careers: Kennel Handler</h2>
 <p>We're looking for full-time (5 days, 40 hours) and part-time (2–3 days, about 20–30 hours) kennel handlers. Hours of operation are 7:45 a.m. – 5:00 p.m.; holiday and weekend work is required.</p>
@@ -443,6 +469,14 @@ def build():
     page("contact.html","Contact & Directions | Hickory Springs Farm Kennel, Phoenixville PA",
          "Call 610-933-9584 or visit 1095 Pike Springs Rd, Phoenixville, PA 19460. Kennel hours, boarding drop-off and pick-up times, daycare hours and tour scheduling.",
          body, "Contact", "Contact &amp; directions", "1095 Pike Springs Rd, Phoenixville, PA 19460")
+
+    # ---------------- GALLERY ----------------
+    g = "".join(f'<a class="gi" href="{FB}{k}.jpg">{fig(k,"sq",True)}</a>' for k,_,_ in FBP)
+    page("gallery.html","Photos | Hickory Springs Farm Kennel, Phoenixville PA",
+         "Photos of dogs at boarding, daycare and grooming, and the 16-acre farm grounds at Hickory Springs Farm Kennel near Phoenixville, PA.",
+         f'''<section class="band"><div class="wrap"><div class="grid g3 gallery">{g}</div>
+<p style="margin-top:20px">More photos and daily updates on <a href="{B["fb"]}">Facebook</a> and <a href="{B["ig"]}">Instagram</a>.</p></div></section>{cta_band("Want to see it in person?")}''',
+         "Photos", "Photos from the farm", "Guests, playgroups and the grounds, from our Facebook page.", None, BASE+"img/fb/sign.jpg")
 
     # ---------------- PRIVACY / SITEMAP / 404 ----------------
     page("privacy.html","Privacy | Hickory Springs Farm Kennel","How the Hickory Springs Farm Kennel website handles information.",

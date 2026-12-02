@@ -173,3 +173,5 @@ details .a{padding:0 18px 14px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .scene{order:-1;aspect-ratio:16/10}}
 @media(prefers-reduced-motion:no-preference){.sway{transform-origin:330px 300px;animation:sway 7s ease-in-out infinite alternate}@keyframes sway{to{transform:rotate(1.2deg)}}}
 @media print{.hdr,.callbar,.totop,.ftr,.map,.cta{display:none!important}body{font-size:12pt}.band{padding:12px 0}.page-hero{background:none;color:#000}.page-hero h1,.page-hero .lead,.crumbs{color:#000}}
+
+.gallery .gi{display:block;text-decoration:none;color:inherit}.gallery .gi:hover img{transform:scale(1.03)}.gallery img{transition:transform .25s}

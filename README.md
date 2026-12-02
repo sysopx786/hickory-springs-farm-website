@@ -31,7 +31,8 @@ Edit `build/build.py` (every price, hour and fact lives in one place), then:
 | grooming.html | /phoenixville-pet-grooming/, /hsf/phoenixville-pet-grooming/ |
 | training.html | /phoenixville-dog-training/ (+ boarding-school, private-lessons subpages as #anchors) |
 | pricing.html | new — replaces the rate-letter PDF links |
-| reviews.html | new — Google 4.6★ / 137 reviews (Dec 2, 2026) |
+| reviews.html | new — Google 4.6★ / 137 reviews; Facebook 100% recommend / 41 (Dec 2, 2026) |
+| gallery.html | new — 18 Facebook photos |
 | about.html | /about-us/, staff bios, employment (#staff, #careers) |
 | policies.html | /about-us/phoenixville-pet-care-policies/ |
 | faq.html | new (FAQPage schema) |
@@ -60,7 +61,7 @@ Kept privately with the project notes, not in this public repo.
 | README / handover | Passed |
 
 ## Outstanding
-- **Photos:** hotlinked from the current WordPress site (all low-res, most from 2015). They load on GitHub Pages; in the Claude artifact preview they show labelled placeholders. Before launch: get new high-res photos from the owner and self-host them in `/img/`.
+- **Photos:** 18 recent photos from the farm's Facebook page are self-hosted in `img/fb/` (1600 px + 800 px). Staff headshots and the cat-grooming photo are still hotlinked from the old WordPress site; self-host or replace before launch. Get the owner's OK on all photo use.
 - Google reviews are copied excerpts with attribution and links. For live updating, use an official Google Places API widget (needs API key + billing) — owner approval required.
 - No Instagram/Facebook post embeds (MWDS 23–24) — owner to pick posts.
 - Spanish/other languages: not required for this audience unless the owner asks (MWDS 34).
