@@ -61,7 +61,7 @@ Kept privately with the project notes, not in this public repo.
 | README / handover | Passed |
 
 ## Outstanding
-- **Photos:** 18 recent photos from the farm's Facebook page are self-hosted in `img/fb/` (1600 px + 800 px). Staff headshots and the cat-grooming photo are still hotlinked from the old WordPress site; self-host or replace before launch. Get the owner's OK on all photo use.
+- **Photos:** 18 recent photos from the farm's Facebook page are self-hosted in `img/fb/` (1600 px + 800 px). Staff headshots (Della, Gordon, Amy) are self-hosted in `img/staff-*.webp` (480×360 WebP, made from the 2021 originals on hickoryspringsfarm.com). The cat-grooming photo and the older 2015 photos are still hotlinked from the old WordPress site; self-host or replace before launch. Get the owner's OK on all photo use.
 - Google reviews are copied excerpts with attribution and links. For live updating, use an official Google Places API widget (needs API key + billing) — owner approval required.
 - No Instagram/Facebook post embeds (MWDS 23–24) — owner to pick posts.
 - Spanish/other languages: not required for this audience unless the owner asks (MWDS 34).

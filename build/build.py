@@ -38,9 +38,9 @@ IMG = dict(
     pool=(WP+"2015/02/10310523_784157814950598_6759434811741543941_n-300x262.jpg", "Dog playing with an orange ball in a splash pool at daycare", "Daycare splash pool"),
     groom=(WP+"2015/02/photo-11-300x283.jpg", "Freshly groomed doodle with a red bandana on the grooming table", "Fresh from the groomer"),
     cat=(WP+"2018/03/2017-02-Cat-Grooming-Pics-3-1024x682.jpg", "Tabby cat wrapped in a towel after a bath", "Cat grooming"),
-    della=(WP+"2021/05/Della-Headshot-300x225.jpg", "Della Frazier, Operations Manager", "Della Frazier"),
-    gordon=(WP+"2021/05/Gordon-Headshot-300x225.jpg", "Gordon Yeo, Certified Professional Dog Trainer", "Gordon Yeo"),
-    amy=(WP+"2021/05/Amy-Guldin-Certified-Professional-Groomer-300x225.jpg", "Amy Guldin, Certified Groomer", "Amy Guldin"),
+    della=("img/staff-della.webp", "Della Frazier, Operations Manager", "Della Frazier"),
+    gordon=("img/staff-gordon.webp", "Gordon Yeo, Certified Professional Dog Trainer", "Gordon Yeo"),
+    amy=("img/staff-amy.webp", "Amy Guldin, Certified Groomer", "Amy Guldin"),
 )
 FB = "img/fb/"   # photos from the farm's Facebook page (posted Sep-Dec 2026), resized to 1600px + 800px
 FBP = [
@@ -105,7 +105,7 @@ GROUP.update({k:g for k,_,_,g in FBP2})
 def fig(key, cls="", cap=False, eager=False):
     src, alt, label = IMG[key]
     c = f"<figcaption>{E(label)}</figcaption>" if cap else ""
-    ss = f' srcset="{src[:-4]}-800.jpg 800w, {src} 1600w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw"' if src.startswith("img/") else ""
+    ss = f' srcset="{src[:-4]}-800.jpg 800w, {src} 1600w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw"' if src.startswith(FB) else ""
     ld = "eager" if eager else "lazy"
     return f'<figure class="ph {cls}" data-label="{E(label)}"><img src="{src}"{ss} alt="{E(alt)}" loading="{ld}" decoding="async" referrerpolicy="no-referrer">{c}</figure>'
 
