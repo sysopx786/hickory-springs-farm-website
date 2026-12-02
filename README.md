@@ -32,7 +32,7 @@ Edit `build/build.py` (every price, hour and fact lives in one place), then:
 | training.html | /phoenixville-dog-training/ (+ boarding-school, private-lessons subpages as #anchors) |
 | pricing.html | new — replaces the rate-letter PDF links |
 | reviews.html | new — Google 4.6★ / 137 reviews; Facebook 100% recommend / 41 (Dec 2, 2026) |
-| gallery.html | new — 48 Facebook photos, grouped: farm, daycare, grooming, guests |
+| gallery.html | new — 56 Facebook photos, grouped: farm, team, daycare, grooming, guests |
 | about.html | /about-us/, staff bios, employment (#staff, #careers) |
 | policies.html | /about-us/phoenixville-pet-care-policies/ |
 | faq.html | new (FAQPage schema) |
@@ -62,7 +62,7 @@ Kept privately with the project notes, not in this public repo.
 
 ## Outstanding
 - **Photos:** 18 recent photos from the farm's Facebook page are self-hosted in `img/fb/` (1600 px + 800 px). Staff headshots (Della, Gordon, Amy) are self-hosted in `img/staff-*.webp` (480×360 WebP, made from the 2021 originals on hickoryspringsfarm.com). The cat-grooming photo and the older 2015 photos are still hotlinked from the old WordPress site; self-host or replace before launch. Get the owner's OK on all photo use.
-- **Team photos (not on any page yet):** 8 staff photos from the farm's Facebook page, saved Dec 2, 2026 in `img/fb/team-*.jpg` (original Facebook file, plus `-800` where wider than 845 px): Dogwood Parade group, holiday party group, new hires (Mikayla, Connie, Becca, welcome graphic), DWan Mitchell (welcome graphic), groomers Amy and Annel, trainer Jessie, training team (Marissa, Linda; Dahlia is likely the dog). The DWan and new-hires images have text built in, so crop them before using as headshots. Some people pictured may no longer work there. Get the owner's OK before publishing any staff face.
+- **Team photos (live on about.html#team and gallery.html#team since Dec 2, 2026):** 8 staff photos from the farm's Facebook page, saved Dec 2, 2026 in `img/fb/team-*.jpg` (original Facebook file, plus `-800` where wider than 845 px): Dogwood Parade group, holiday party group, new hires (Mikayla, Connie, Becca, welcome graphic), DWan Mitchell (welcome graphic), groomers Amy and Annel, trainer Jessie, training team (Marissa, Linda; Dahlia is likely the dog). The DWan and new-hires images have text built in, so crop them before using as headshots. Some people pictured may no longer work there; remove a photo by deleting its line in `TEAM` in `build/build.py` and rebuilding.
 - Google reviews are copied excerpts with attribution and links. For live updating, use an official Google Places API widget (needs API key + billing) — owner approval required.
 - No Instagram/Facebook post embeds (MWDS 23–24) — owner to pick posts.
 - Spanish/other languages: not required for this audience unless the owner asks (MWDS 34).
