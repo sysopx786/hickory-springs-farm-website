@@ -1,0 +1,81 @@
+<svg viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+<linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cbf6b"/><stop offset="1" stop-color="#5f9a4c"/></linearGradient>
+<linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f9f4f"/><stop offset="1" stop-color="#3d7a3a"/></linearGradient>
+<linearGradient id="h3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a3d"/><stop offset="1" stop-color="#245c2c"/></linearGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5a52"/><stop offset="1" stop-color="#2f3a35"/></linearGradient>
+<radialGradient id="leaf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f2c14e"/><stop offset=".55" stop-color="#d99a24"/><stop offset="1" stop-color="#a86a14"/></radialGradient>
+<radialGradient id="leafG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7cbf5e"/><stop offset="1" stop-color="#2e6b32"/></radialGradient>
+<g id="post"><rect x="-4" y="0" width="8" height="46" rx="2" fill="#f4f1e8"/><rect x="-4" y="0" width="3" height="46" fill="#fff" opacity=".6"/></g>
+</defs>
+<rect width="640" height="480" fill="url(#sky)"/>
+<circle cx="520" cy="86" r="40" style="fill:var(--sun)" opacity=".95"/>
+<circle cx="520" cy="86" r="62" style="fill:var(--sun)" opacity=".18"/>
+<g fill="#fff" opacity=".85"><ellipse cx="140" cy="80" rx="46" ry="14"/><ellipse cx="170" cy="70" rx="30" ry="14"/><ellipse cx="370" cy="54" rx="38" ry="11"/></g>
+<path d="M0 250 C 110 190 220 215 320 230 S 520 180 640 210 V480 H0Z" fill="url(#h1)"/>
+<!-- distant tree line -->
+<g fill="#4f8a45" opacity=".8"><circle cx="410" cy="212" r="16"/><circle cx="430" cy="206" r="19"/><circle cx="452" cy="212" r="14"/><circle cx="560" cy="200" r="15"/><circle cx="580" cy="196" r="18"/><circle cx="60" cy="228" r="14"/><circle cx="80" cy="222" r="17"/></g>
+<!-- kennel barn -->
+<g transform="translate(300 196)">
+<path d="M0 60 L110 18 L220 60Z" fill="url(#roof)"/>
+<rect x="8" y="58" width="204" height="74" fill="#b23b2e"/>
+<rect x="8" y="58" width="204" height="10" fill="#8f2c22"/>
+<path d="M110 18 L120 22 L120 0 L100 0 L100 22Z" fill="#8f2c22"/>
+<rect x="100" y="-6" width="20" height="8" fill="#2f3a35"/>
+<g fill="#f4f1e8"><rect x="22" y="82" width="22" height="50"/><rect x="56" y="82" width="22" height="50"/><rect x="142" y="82" width="22" height="50"/><rect x="176" y="82" width="22" height="50"/></g>
+<g fill="#5b2018" opacity=".55"><rect x="25" y="86" width="16" height="46"/><rect x="59" y="86" width="16" height="46"/><rect x="145" y="86" width="16" height="46"/><rect x="179" y="86" width="16" height="46"/></g>
+<rect x="90" y="72" width="40" height="60" fill="#f4f1e8"/><path d="M92 74 L128 130 M128 74 L92 130" stroke="#b23b2e" stroke-width="4"/>
+<rect x="8" y="128" width="204" height="6" fill="#000" opacity=".15"/>
+</g>
+<path d="M0 330 C 130 280 260 300 360 318 S 560 282 640 300 V480 H0Z" fill="url(#h2)"/>
+<!-- hickory tree -->
+<g class="sway">
+<path d="M196 330 C 200 290 198 250 186 214 L 200 214 C 210 246 214 290 214 330Z" fill="#5a3b22"/>
+<path d="M190 250 C 170 236 156 226 146 206" stroke="#5a3b22" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M204 240 C 222 226 238 214 250 196" stroke="#5a3b22" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g><circle cx="150" cy="196" r="38" fill="url(#leafG)"/><circle cx="196" cy="164" r="50" fill="url(#leaf)"/><circle cx="248" cy="190" r="40" fill="url(#leafG)"/><circle cx="216" cy="210" r="34" fill="url(#leaf)"/><circle cx="170" cy="222" r="30" fill="url(#leaf)"/></g>
+<g fill="#fff" opacity=".22"><circle cx="182" cy="146" r="16"/><circle cx="140" cy="182" r="10"/></g>
+</g>
+<ellipse cx="205" cy="334" rx="70" ry="9" fill="#1d4a2c" opacity=".35"/>
+<!-- fence -->
+<g>
+<rect x="0" y="352" width="640" height="7" fill="#f4f1e8"/><rect x="0" y="374" width="640" height="7" fill="#f4f1e8"/>
+<rect x="0" y="352" width="640" height="2" fill="#fff"/>
+<use href="#post" x="30" y="342"/><use href="#post" x="130" y="342"/><use href="#post" x="230" y="342"/><use href="#post" x="330" y="342"/><use href="#post" x="430" y="342"/><use href="#post" x="530" y="342"/><use href="#post" x="625" y="342"/>
+</g>
+<path d="M0 392 C 160 372 320 384 460 380 S 600 370 640 376 V480 H0Z" fill="url(#h3)"/>
+<!-- dog (golden) -->
+<g transform="translate(360 384)">
+<ellipse cx="6" cy="62" rx="62" ry="8" fill="#123018" opacity=".35"/>
+<path d="M-40 18 C -60 6 -66 -10 -58 -18" stroke="#c98a3c" stroke-width="9" fill="none" stroke-linecap="round"/>
+<ellipse cx="0" cy="22" rx="44" ry="22" fill="#d99a4a"/>
+<rect x="-34" y="26" width="11" height="34" rx="5" fill="#c98a3c"/><rect x="-16" y="28" width="11" height="32" rx="5" fill="#d99a4a"/>
+<rect x="20" y="26" width="11" height="34" rx="5" fill="#c98a3c"/><rect x="34" y="24" width="11" height="36" rx="5" fill="#d99a4a"/>
+<path d="M30 10 C 36 -12 46 -20 58 -22 L 66 4 C 56 10 46 18 38 22Z" fill="#d99a4a"/>
+<ellipse cx="64" cy="-22" rx="20" ry="17" fill="#e2a65a"/>
+<ellipse cx="82" cy="-16" rx="12" ry="8" fill="#e8b87a"/>
+<circle cx="92" cy="-18" r="4" fill="#2a1b10"/>
+<circle cx="66" cy="-27" r="3" fill="#2a1b10"/>
+<path d="M52 -32 C 44 -30 42 -14 48 -6 C 54 -10 56 -24 52 -32Z" fill="#b5762f"/>
+<path d="M84 -8 C 86 -2 90 2 88 6" stroke="#b23b2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M44 -6 C 54 -2 66 -2 74 -8" stroke="#1d4a2c" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="-6" cy="12" rx="30" ry="8" fill="#fff" opacity=".18"/>
+</g>
+<!-- cat on post -->
+<g transform="translate(530 300)">
+<path d="M14 40 C 30 40 34 22 26 14" stroke="#3b3b40" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="0" cy="30" rx="15" ry="16" fill="#4a4a52"/>
+<circle cx="0" cy="6" r="12" fill="#4a4a52"/>
+<path d="M-11 0 L-9 -14 L-2 -4Z M11 0 L9 -14 L2 -4Z" fill="#4a4a52"/>
+<circle cx="-4" cy="5" r="2" fill="#e3c34a"/><circle cx="4" cy="5" r="2" fill="#e3c34a"/>
+<ellipse cx="-5" cy="26" rx="6" ry="9" fill="#fff" opacity=".15"/>
+</g>
+<!-- sign -->
+<g transform="translate(40 404)">
+<rect x="18" y="30" width="8" height="46" fill="#5a3b22"/><rect x="134" y="30" width="8" height="46" fill="#5a3b22"/>
+<rect x="0" y="0" width="160" height="46" rx="6" fill="#1d4a2c" stroke="#e3a62a" stroke-width="3"/>
+<text x="80" y="20" text-anchor="middle" font-family="Zilla Slab, Georgia, serif" font-weight="700" font-size="15" fill="#fff">Hickory Springs Farm</text>
+<text x="80" y="37" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="600" font-size="12" fill="#e3a62a">Est. 1962</text>
+</g>
+</svg>

@@ -1,0 +1,58 @@
+# Hickory Springs Farm Kennel — website rebuild (MWDS 3.0)
+
+Static site for GitHub Pages. No build step needed to host; `build/` holds the generator if you want to change content.
+
+## Deploy (GitHub Pages)
+1. New repo (e.g. `hickory-springs-farm-website`), upload everything in this folder (keep `.nojekyll`).
+2. Settings → Pages → Deploy from branch → `main` / root.
+3. Pitch URL: `https://<user>.github.io/<repo>/`. All internal links are relative, so the repo path prefix works.
+4. Canonical tags, sitemap and robots point at `https://hickoryspringsfarm.com/` (the production domain). Change `BASE` in `build/build.py` and rebuild if the site launches elsewhere.
+
+## Change content
+Edit `build/build.py` (every price, hour and fact lives in one place), then:
+`python3 build/build.py .`
+
+## Pages
+| File | Replaces (old WordPress URL, redirect stub included) |
+|---|---|
+| index.html | / |
+| boarding.html | /phoenixville-pet-boarding/, /hsf/phoenixville-pet-boarding/ |
+| daycare.html | /doggy-daycare/, /hsf/doggy-daycare/ |
+| grooming.html | /phoenixville-pet-grooming/, /hsf/phoenixville-pet-grooming/ |
+| training.html | /phoenixville-dog-training/ (+ boarding-school, private-lessons subpages as #anchors) |
+| pricing.html | new — replaces the rate-letter PDF links |
+| reviews.html | new — Google 4.6★ / 137 reviews (Dec 2, 2026) |
+| about.html | /about-us/, staff bios, employment (#staff, #careers) |
+| policies.html | /about-us/phoenixville-pet-care-policies/ |
+| faq.html | new (FAQPage schema) |
+| contact.html | /phoenixville-dog-care-contact/, schedule-a-kennel-tour (#tour) |
+| privacy.html, sitemap.html, 404.html | new |
+
+## Sources (Dec 2, 2026)
+- hickoryspringsfarm.com, all pages
+- HSF Rate Increase Letter 6.25 (PDF) — owner-facing rates; Mujtaba confirmed current
+- Boarding Enrollment PDFs: Dogs 2026-08-11, Cats 2025-10-28 (deposit, cancellation, meals-from-home fees)
+- Google Business Profile "Hickory Springs Farm Boarding Kennel": 4.6★, 137 reviews (110/15/3/3/6)
+
+## Open owner questions
+Kept privately with the project notes, not in this public repo.
+
+## Release report (latest build, Dec 2, 2026)
+| Check | Status |
+|---|---|
+| Source code updated | Passed |
+| Build + automated checks (links, anchors, 1×H1, alt text, unique titles/descriptions, JSON-LD parses, no horizontal overflow at 1280 and 375 px, no JS errors) | Passed |
+| Live public website verified | Not verified (not deployed) |
+| Desktop browser reviewed | Passed (headless Chromium screenshots) |
+| Mobile browser reviewed | Passed (375 px emulation, menu + dropdown tested) |
+| Physical Android device | Not tested |
+| SEO / indexing readiness | Partially — sitemap, robots, canonical, schema present; Search Console not set up |
+| README / handover | Passed |
+
+## Outstanding
+- **Photos:** hotlinked from the current WordPress site (all low-res, most from 2015). They load on GitHub Pages; in the Claude artifact preview they show labelled placeholders. Before launch: get new high-res photos from the owner and self-host them in `/img/`.
+- Google reviews are copied excerpts with attribution and links. For live updating, use an official Google Places API widget (needs API key + billing) — owner approval required.
+- No Instagram/Facebook post embeds (MWDS 23–24) — owner to pick posts.
+- Spanish/other languages: not required for this audience unless the owner asks (MWDS 34).
+- No analytics or monitoring set up (needs owner approval).
+- Google Search Console: needs owner access to verify.
