@@ -175,3 +175,4 @@ details .a{padding:0 18px 14px}
 @media print{.hdr,.callbar,.totop,.ftr,.map,.cta{display:none!important}body{font-size:12pt}.band{padding:12px 0}.page-hero{background:none;color:#000}.page-hero h1,.page-hero .lead,.crumbs{color:#000}}
 
 .gallery .gi{display:block;text-decoration:none;color:inherit}.gallery .gi:hover img{transform:scale(1.03)}.gallery img{transition:transform .25s}
+.ig{display:flex;justify-content:center}.ig blockquote.instagram-media{margin:0!important;width:100%;max-width:400px;min-height:200px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;place-items:center;text-align:center}

@@ -62,7 +62,9 @@ FBP = [
  ("playroom","Two dogs resting in the indoor play area","Play area"),
  ("sunset","Orange sunset over the farm fields and tree line","Sunset over the fields"),
  ("mums","Fall welcome display with a paw-print sign, mums and a pumpkin","Fall at the front door"),
+ ("thanks","Staff member in camouflage holding a white fluffy dog, with the words Thank you veterans","Thank you, veterans"),
 ]
+IGREEL = "https://www.instagram.com/reel/Df4xByUzYhx/"
 for k,alt,lab in FBP: IMG[k]=(FB+k+".jpg",alt,lab)
 
 def fig(key, cls="", cap=False, eager=False):
@@ -96,7 +98,7 @@ def rev(k):
 # ---------- Pricing data (HSF Rate Letter 6.25; confirmed current Dec 2026) ----------
 PEAK = "May 15 – Sep 15, Nov 22 – Dec 2, and Dec 20 – Jan 2"
 BOARD = [("Dogs","$60","$55"),("Cats","$35","$32")]
-ACT = [("Exercise","Leash walk, or free roam in a fenced yard while the run is cleaned"),("Cuddle Time","One-on-one time with a handler"),("Group Playtime","Supervised free time in a fenced area (temperament test required)"),("Yard Time","Off-leash time in a fenced yard")]
+ACT = [("Exercise","Leash walk, or free roam in a fenced yard while the run is cleaned"),("Cuddle Time","One-on-one time with a handler"),("Group Playtime","Supervised free time in a fenced area (temperament test required)"),("Yard Time","Off-leash play in the secure play yard, supervised by a handler (boarding guests only, weather permitting)")]
 TREATS = [("Frozen peanut-butter Kong","$5"),("Frozen ice-cream cup","$5"),("Biscuits 'n Gravy","$5"),("Catnip with toy (cats)","$3"),("Churu, chicken or tuna (cats)","$3")]
 EXTRA = [("Medications","$3 / day"),("Injections (non-insulin)","$5 / day"),("Meals from home (dogs, unless pre-bagged by meal)","$2 / day"),("Vet transportation","$50"),("Delivery service","$50 + $2 / mile")]
 DAY = [("Half day (up to 5 hours)","$20","$20","—"),("Full day","$34","$34","—"),("5-day pass","$31","$155","$15"),("10-day pass","$29","$290","$50"),("20-day pass","$27","$540","$140"),("30-day pass","$25","$750","$270")]
@@ -260,7 +262,12 @@ def build():
 <div><h2>Activities</h2><p>Add any of these à la carte at $12 per session, every day, every other day, or twice a day:</p>
 <ul class="ticks">{"".join(f"<li><b>{a}</b> — {d}</li>" for a,d in ACT)}</ul>
 <div class="grid g2" style="gap:12px;margin-bottom:14px">{fig("walk","sq",True)}{fig("cuddle","sq",True)}</div><p>Add a bath, nail trim or full groom before pick-up: see <a href="grooming.html">grooming</a>. Stays of a week or more can include <a href="training.html#boarding-school">Boarding School</a> training.</p></div></div></section>
-<section class="band"><div class="wrap split"><div><h2>Before you book</h2>
+<section class="band" id="yard-time"><div class="wrap split" style="align-items:center"><div><h2>Yard Time</h2>
+<p class="lead">Lucky Moose had the whole play yard to himself this fall.</p>
+<ul class="ticks"><li>Boarding guests only</li><li>Off-leash run and play in a secure play yard</li><li>Supervised by one handler</li><li>$12 per session, weather permitting</li></ul>
+<p>Call the kennel office at <a href="tel:{B["tel"]}">{B["phone"]}</a> or email <a href="mailto:{B["email"]}">{B["email"]}</a> to add Yard Time to your pet's stay.</p></div>
+<div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="{IGREEL}?utm_source=ig_embed" data-instgrm-version="14"><a href="{IGREEL}">Watch Moose's Yard Time video on Instagram (12 seconds)</a></blockquote></div></div></section>
+<section class="band paper"><div class="wrap split"><div><h2>Before you book</h2>
 <ul class="ticks"><li><b>Vaccines (dogs):</b> Rabies, DHLPP (distemper), Bordetella and Canine Influenza. The rabies certificate must be signed by your vet and show the vaccine lot number.</li>
 <li><b>Vaccines (cats):</b> Rabies and FVRCP.</li>
 <li><b>Paperwork:</b> email the enrollment packet, vaccine records and PA dog license number to <a href="mailto:{B["email"]}">{B["email"]}</a> at least 3 days before check-in.</li>
@@ -475,12 +482,12 @@ def build():
     page("gallery.html","Photos | Hickory Springs Farm Kennel, Phoenixville PA",
          "Photos of dogs at boarding, daycare and grooming, and the 16-acre farm grounds at Hickory Springs Farm Kennel near Phoenixville, PA.",
          f'''<section class="band"><div class="wrap"><div class="grid g3 gallery">{g}</div>
-<p style="margin-top:20px">More photos and daily updates on <a href="{B["fb"]}">Facebook</a> and <a href="{B["ig"]}">Instagram</a>.</p></div></section>{cta_band("Want to see it in person?")}''',
+<p style="margin-top:20px"><b>Video:</b> <a href="boarding.html#yard-time">watch Moose enjoy Yard Time</a>. More photos and daily updates on <a href="{B["fb"]}">Facebook</a> and <a href="{B["ig"]}">Instagram</a>.</p></div></section>{cta_band("Want to see it in person?")}''',
          "Photos", "Photos from the farm", "Guests, playgroups and the grounds, from our Facebook page.", None, BASE+"img/fb/sign.jpg")
 
     # ---------------- PRIVACY / SITEMAP / 404 ----------------
     page("privacy.html","Privacy | Hickory Springs Farm Kennel","How the Hickory Springs Farm Kennel website handles information.",
-     f'''<section class="band"><div class="wrap"><p>This website doesn't use forms, accounts, cookies or analytics. It loads fonts from Google Fonts and, on the contact page, a Google Maps embed; those services may log your visit under their own privacy policies.</p>
+     f'''<section class="band"><div class="wrap"><p>This website doesn't use forms, accounts, cookies or analytics. It loads fonts from Google Fonts, a Google Maps embed on the contact page, and an Instagram video embed on the boarding page; those services may log your visit under their own privacy policies.</p>
 <p>When you email or call us, we use your information only to answer you and care for your pet. Please don't email payment card numbers.</p>
 <p>Questions: <a href="mailto:{B["email"]}">{B["email"]}</a>. Last updated December 2026.</p></div></section>''', "Privacy", "Privacy")
     links = "".join(f'<li><a href="{fn}">{E(t.split(" | ")[0])}</a></li>' for fn,t in PAGES)

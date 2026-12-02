@@ -44,4 +44,10 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   }
+  // Instagram embed: load Instagram's script only when the video scrolls near view
+  const ig = document.querySelector('blockquote.instagram-media');
+  if (ig) {
+    const load = () => { if (window.__igl) return; window.__igl = 1; const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s); };
+    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '400px' }); io.observe(ig); } else load();
+  }
 }
