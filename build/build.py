@@ -96,16 +96,31 @@ FBP2 = [  # older posts from the farm's Facebook photo archive
  ("snowgolden","Golden retriever smiling in the snow","First snow","guests"),
  ("snowdog2","Gray-muzzled black dog standing in the snow","Snow walk","guests"),
 ]
+TEAM = [  # staff photos from the farm's Facebook page (original files, saved Dec 2, 2026); 4th field = extra figure class
+ ("team-dogwood-parade","Hickory Springs Farm staff in matching red shirts with dogs at the Phoenixville Dogwood Parade","Dogwood Parade crew",""),
+ ("team-holiday-party","Hickory Springs Farm staff gathered together at the holiday party","Holiday party",""),
+ ("team-groomer-amy","Groomer Amy smiling behind a freshly groomed golden retriever","Amy, groomer",""),
+ ("team-groomer-annel","Groomer Annel holding a pizza with a pepperoni 40 for her birthday","Annel, groomer",""),
+ ("team-trainer-jessie","Trainer Jessie kneeling beside a Rottweiler","Jessie, trainer","fit"),
+ ("team-training-marissa-linda-dahlia","Two members of the training team with a German shepherd on a training cot","Training team: Marissa & Linda","fit"),
+ ("team-dwan-mitchell","Welcome card for new team member DWan Mitchell","Welcome, DWan","fit"),
+ ("team-new-hires-mikayla-connie-becca","Welcome card for new team members Mikayla, Connie and Becca","Welcome, Mikayla, Connie & Becca",""),
+]
+TEAMCLS = {k:c for k,_,_,c in TEAM}
+for k,alt,lab,_ in TEAM: IMG[k]=(FB+k+".jpg",alt,lab)
 for k,alt,lab in FBP: IMG[k]=(FB+k+".jpg",alt,lab)
 for k,alt,lab,_ in FBP2: IMG[k]=(FB+k+".jpg",alt,lab)
 GROUP = {k:"guests" for k,_,_ in FBP}
 GROUP.update({"sign":"farm","rainbow":"farm","sunrise":"farm","sunset":"farm","lawn":"farm","mums":"farm","pack1":"daycare","pack2":"daycare","husky":"daycare","pool":"daycare","playroom":"daycare","doodle":"grooming"})
 GROUP.update({k:g for k,_,_,g in FBP2})
+GROUP.update({k:"team" for k,_,_,_ in TEAM})
 
 def fig(key, cls="", cap=False, eager=False):
     src, alt, label = IMG[key]
     c = f"<figcaption>{E(label)}</figcaption>" if cap else ""
-    ss = f' srcset="{src[:-4]}-800.jpg 800w, {src} 1600w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw"' if src.startswith(FB) else ""
+    has800 = src.startswith(FB) and os.path.exists(os.path.join(HERE, "..", src[:-4]+"-800.jpg"))
+    ss = f' srcset="{src[:-4]}-800.jpg 800w, {src} 1600w" sizes="(max-width:620px) 100vw, (max-width:980px) 50vw, 33vw"' if has800 else ""
+    cls = (cls+" "+TEAMCLS.get(key,"")).strip()
     ld = "eager" if eager else "lazy"
     return f'<figure class="ph {cls}" data-label="{E(label)}"><img src="{src}"{ss} alt="{E(alt)}" loading="{ld}" decoding="async" referrerpolicy="no-referrer">{c}</figure>'
 
@@ -428,6 +443,7 @@ def build():
 <p>Staff can prepare home-cooked meals and give walks, cuddles, grooming and playtime. Dog runs open to the outdoors so dogs get fresh air whenever they want. Many clients come to us on their veterinarian's recommendation, and some families have boarded with us for decades.</p>
 </div><div class="grid g2" style="gap:12px">{fig("springsign","sq",True)}{fig("kennelbldg","sq",True)}{fig("office","sq",True)}{fig("snowbarn","sq",True)}</div></div></section>
 <section class="band paper" id="staff"><div class="wrap"><h2>Meet the staff</h2><div class="grid g3">{sc}</div></div></section>
+<section class="band" id="team"><div class="wrap"><h2>Life at the farm</h2><p class="lead">The people who care for your pets, from our Facebook page.</p><div class="grid g4" style="gap:12px;align-items:start">{"".join(fig(k,"sq",True) for k,_,_,_ in TEAM)}</div><p style="margin-top:16px"><a href="gallery.html#team">See all photos →</a></p></div></section>
 <section class="band" id="careers"><div class="wrap split"><div><h2>Careers: Kennel Handler</h2>
 <p>We're looking for full-time (5 days, 40 hours) and part-time (2–3 days, about 20–30 hours) kennel handlers. Hours of operation are 7:45 a.m. – 5:00 p.m.; holiday and weekend work is required.</p>
 <ul class="ticks"><li>You love animals.</li><li>You work well with a team and have excellent customer service skills.</li><li>You're open to a working interview.</li></ul>
@@ -514,15 +530,15 @@ def build():
          body, "Contact", "Contact &amp; directions", "1095 Pike Springs Rd, Phoenixville, PA 19460")
 
     # ---------------- GALLERY ----------------
-    order = [k for k,_,_,_ in FBP2] + [k for k,_,_ in FBP]
-    secs = [("farm","The farm and buildings"),("daycare","Daycare and play"),("grooming","Grooming"),("guests","Our guests")]
+    order = [k for k,_,_,_ in FBP2] + [k for k,_,_ in FBP] + [k for k,_,_,_ in TEAM]
+    secs = [("farm","The farm and buildings"),("team","Our team"),("daycare","Daycare and play"),("grooming","Grooming"),("guests","Our guests")]
     nav = " · ".join(f'<a href="#{g}">{t}</a>' for g,t in secs)
     g = f'<p class="scroll" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px">{nav}</p>' + "".join(f'<h2 id="{gid}" style="margin-top:28px">{t}</h2><div class="grid g3 gallery">' + "".join(f'<a class="gi" href="{FB}{k}.jpg">{fig(k,"sq",True)}</a>' for k in order if GROUP[k]==gid) + '</div>' for gid,t in secs)
     page("gallery.html","Photos | Hickory Springs Farm Kennel, Phoenixville PA",
          "Photos of dogs at boarding, daycare and grooming, and the 16-acre farm grounds at Hickory Springs Farm Kennel near Phoenixville, PA.",
          f'''<section class="band"><div class="wrap">{g}
 <p style="margin-top:20px"><b>Video:</b> <a href="boarding.html#yard-time">watch Moose enjoy Yard Time</a>. More photos and daily updates on <a href="{B["fb"]}">Facebook</a> and <a href="{B["ig"]}">Instagram</a>.</p></div></section>{cta_band("Want to see it in person?")}''',
-         "Photos", "Photos from the farm", "The grounds, the buildings, playgroups and guests, from our Facebook page.", None, BASE+"img/fb/sign.jpg")
+         "Photos", "Photos from the farm", "The grounds, our team, playgroups and guests, from our Facebook page.", None, BASE+"img/fb/sign.jpg")
 
     # ---------------- PRIVACY / SITEMAP / 404 ----------------
     page("privacy.html","Privacy | Hickory Springs Farm Kennel","How the Hickory Springs Farm Kennel website handles information.",

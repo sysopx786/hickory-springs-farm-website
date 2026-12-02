@@ -98,6 +98,7 @@ figure.ph{margin:0;position:relative;background:var(--paper);border-radius:12px;
 figure.ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
 figure.ph.tall img{aspect-ratio:4/5}
 figure.ph.sq img{aspect-ratio:1}
+figure.ph.fit img{object-fit:contain;background:var(--paper)}
 figure.ph figcaption{font-size:14px;color:var(--muted);padding:8px 12px}
 figure.ph.noimg img{display:none}
 figure.ph.noimg::before{content:"";display:block;aspect-ratio:3/2;background:radial-gradient(circle at 30% 35%,color-mix(in srgb,var(--grass) 35%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--grass) 25%,var(--paper)),var(--paper))}
